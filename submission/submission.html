@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code0 (CodeZero) Assessment — Shreyash Anand Mutha</title>
+<style>
+  :root {
+    --ink: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --surface: #f6f8fa;
+    --accent: #0969da;
+    --accent-bg: #ddf4ff;
+    --warn-border: #d4a72c;
+    --warn-bg: #fff8c5;
+    --ok-bg: #dafbe1;
+    --ok-ink: #116329;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+  }
+  .page { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+  header.cover { border-bottom: 2px solid var(--ink); padding-bottom: 1.25rem; margin-bottom: 1.5rem; }
+  header.cover h1 { font-size: 1.85rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0.22rem 0; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.25rem 0 2rem;
+  }
+  nav.toc strong { display: block; margin-bottom: 0.35rem; }
+  nav.toc ol { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 1.5rem; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section.major { margin-top: 2.25rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+  h2 { font-size: 1.4rem; margin: 0.5rem 0 0.75rem; color: var(--ink); }
+  h3 { font-size: 1.1rem; margin: 1.25rem 0 0.45rem; color: var(--ink); }
+  h4 { font-size: 0.98rem; margin: 0.9rem 0 0.3rem; }
+  p { margin: 0.45rem 0; }
+  ul, ol { margin: 0.35rem 0 0.65rem; padding-left: 1.35rem; }
+  li { margin: 0.2rem 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.88em;
+    background: #eff1f3;
+    padding: 0.1em 0.32em;
+    border-radius: 4px;
+  }
+  a { color: var(--accent); word-break: break-word; }
+  .callout {
+    border: 1px solid var(--warn-border);
+    background: var(--warn-bg);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin: 0.85rem 0 1.1rem;
+    font-size: 0.93rem;
+  }
+  .callout.info { border-color: #9ecbff; background: var(--accent-bg); }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.95rem 1.15rem;
+    margin: 0.85rem 0;
+    background: #fff;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    vertical-align: middle;
+  }
+  .badge.p0 { background: #ffebe9; border-color: #ff8182; color: #cf222e; }
+  .badge.p1 { background: #fff8c5; border-color: #d4a72c; color: #7d4e00; }
+  .badge.p2 { background: #ddf4ff; border-color: #54aeff; color: #0969da; }
+  .badge.ok { background: var(--ok-bg); border-color: #4ac26b; color: var(--ok-ink); }
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 0.88rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.55rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0.75rem 0; }
+  .svg-wrap {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    padding: 0.75rem;
+    margin: 0.75rem 0 1rem;
+    text-align: center;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; }
+  footer.doc {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 720px) {
+    nav.toc ol { columns: 1; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { font-size: 10.5pt; }
+    .page { max-width: none; padding: 0; }
+    nav.toc { break-inside: avoid; }
+    section.major { page-break-before: always; border-top: none; margin-top: 0; padding-top: 0; }
+    .card, .callout, .svg-wrap, table, tr, .grid-2 { break-inside: avoid; }
+    .callout, .badge, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: var(--ink); text-decoration: none; }
+    @page { margin: 1.4cm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <h1>Code0 (CodeZero) Product Assessment &amp; Branch Impact Preview <span class="badge">Prototype</span></h1>
+  <p class="meta"><strong>Author:</strong> Shreyash Anand Mutha</p>
+  <p class="meta"><strong>Repository explored:</strong> <a href="https://github.com/fastapi/full-stack-fastapi-template">https://github.com/fastapi/full-stack-fastapi-template</a></p>
+  <p class="meta"><strong>Submitted:</strong> Before 22 December 2026 &middot; <strong>Security:</strong> No API keys or <code>.env</code> files are included in this submission.</p>
+</header>
+
+<div class="callout">
+  <strong>Transparency note:</strong> Both the CLI tool (<code>impact.py</code>) and companion web app (<code>webapp/</code>) are <strong>prototypes</strong>, not production software. I <strong>did not complete</strong> the hands-on Code0 (CodeZero) VS Code extension exploration tasks or capture screenshots before submitting, and I did not verify a live LLM call or visually inspect the rendered web UI layout in a browser. No Code0 observations, answers, or screenshots have been invented, and all unchecked claims about Code0 features are marked as <strong>assumptions</strong>.
+</div>
+
+<nav class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#experience">Product Experience Report</a></li>
+    <li><a href="#opportunities">Improvement Opportunities (12)</a></li>
+    <li><a href="#proposals">Three Feature Proposals</a></li>
+    <li><a href="#prd">PRD: Branch Impact Preview (Prototype)</a></li>
+    <li><a href="#reflection">Code0 Usage Reflection</a></li>
+  </ol>
+</nav>
+
+<!-- 1. EXPERIENCE REPORT -->
+<section class="major" id="experience">
+  <h2>1. Product Experience Report</h2>
+
+  <h3>1.1 Repository Explored</h3>
+  <ul>
+    <li><strong>Link:</strong> <a href="https://github.com/fastapi/full-stack-fastapi-template">https://github.com/fastapi/full-stack-fastapi-template</a></li>
+    <li><strong>Local clone:</strong> <code>..\full-stack-fastapi-template</code></li>
+    <li><strong>Why this repo:</strong> Realistic full-stack app (FastAPI Python backend, React/TypeScript frontend, pytest backend tests, Playwright frontend tests) with routers, CRUD helpers, and test utilities. Newer Python syntax required Python 3.14 for <code>ast.parse</code>.</li>
+  </ul>
+
+  <h3>1.2 Hands-On Code0 (CodeZero) Exploration</h3>
+  <div class="card">
+    <p>I <strong>did not complete</strong> the hands-on Code0 (CodeZero) VS Code extension exploration before this submission:</p>
+    <ul>
+      <li><strong>Setup, usability &amp; first impression:</strong> Not completed &mdash; no observations recorded.</li>
+      <li><strong>(a) Project structure:</strong> Not completed in Code0 (no answer or screenshot captured).</li>
+      <li><strong>(b) Callers of <code>get_user_by_email</code>:</strong> Not completed in Code0 (no answer or screenshot captured).</li>
+      <li><strong>(c) Tests using <code>crud.create_item</code>:</strong> Not completed in Code0 (no answer or screenshot captured).</li>
+      <li><strong>Screenshots:</strong> None captured.</li>
+    </ul>
+    <p class="meta"><em>Assumptions flagged for future verification:</em> whether Code0 includes exact <code>file:line</code> links, confidence labels, cross-language Python-to-TypeScript tracing, Planned-mode checklists, or an extensible graph view.</p>
+  </div>
+
+  <h3>1.3 Prototype Verification Run (<code>impact.py</code> &amp; <code>webapp/</code>)</h3>
+  <p><strong>Branch Impact Preview is a prototype</strong>, not production software. Verified locally using Python <code>3.14.11</code> and Git <code>2.56.1.2</code>:</p>
+  <ul>
+    <li><strong>CLI unit tests (<code>python -m unittest -v</code>):</strong> <span class="badge ok">7/7 passed</span> in <code>4.040s</code>.</li>
+    <li><strong>Test edit on <code>fastapi/full-stack-fastapi-template</code>:</strong> Added <strong>only a comment</strong> (<code># preview impact</code>) at the end of <code>return session_user</code> inside <code>get_user_by_email</code> in <code>backend/app/crud.py</code>. Even though behavior did not change, the prototype still marked <code>get_user_by_email</code> as <strong><code>modified</code></strong> because it checks line-span overlap rather than normalized ASTs.</li>
+    <li><strong>Real HTML report output (<code>report.html</code>, 0 parse warnings):</strong> Changed functions: <code>1</code> (Added: 0, Modified: 1, Removed: 0). Found <strong>8 possible non-test callers</strong> (all <code>likely</code>: <code>login.py:58/85/109</code>, <code>users.py:61/90/151/204</code>, <code>crud.py:46</code>) and <strong>5 related test matches</strong> (<code>test_users.py:55/74/112/496</code> and helper <code>tests/utils/user.py:39</code>).</li>
+    <li><strong>Companion web app prototype (<code>webapp/</code>, FastAPI + React/Vite):</strong> Reuses <code>impact.py</code> directly, adds Stage 2 risk rules (<code>High</code> / <code>Medium</code> / <code>Low</code> + reason), REST API on <code>127.0.0.1</code>, optional OpenAI-compatible <code>POST /api/explain</code> with user consent (key kept strictly in <code>webapp/.env</code>, excluded from submission), and a dark-theme React dashboard with inline SVG impact map.</li>
+    <li><strong>Web app verification:</strong> Backend tests <span class="badge ok">10/10 passed</span> (<code>3.462s</code>, mocked LLM); frontend build passed (<code>tsc &amp;&amp; vite build</code>, <code>602ms</code>, 0 vulnerabilities); live HTTP probe verified <code>/api/health</code> (<code>200</code>), <code>/api/impact</code> via Vite proxy (<code>200</code>, <code>get_user_by_email</code> rated <strong>Medium</strong>), <code>?repo=</code> rejected (<code>400</code>), <code>/api/explain</code> without key (<code>503</code>), and both <code>/</code> pages (<code>200</code>).</li>
+    <li><strong>Not verified yet:</strong> Live LLM provider call (no API key configured) and visual inspection of the rendered browser layout.</li>
+  </ul>
+
+  <h3>1.4 Known Prototype Limits</h3>
+  <ul>
+    <li>Python only (frontend TypeScript/JavaScript, SQL, migrations, and config are ignored).</li>
+    <li>Name-based caller matching: dynamic calls, aliases, and callbacks can be missed, and same-named functions can be wrongly flagged.</li>
+    <li>Direct callers only (indirect callers through helpers like <code>tests/utils/user.py</code> or <code>create_random_item</code> are not traced yet).</li>
+    <li>"Related tests" means a call or URL match &mdash; it is <strong>not</strong> line or branch coverage.</li>
+    <li>Comment-only edits inside a function still mark it as <code>modified</code>.</li>
+    <li>Module-level changes (constants, class fields) are not reported.</li>
+    <li>Prototype only, not production software.</li>
+  </ul>
+</section>
+
+<!-- 2. OPPORTUNITIES -->
+<section class="major" id="opportunities">
+  <h2>2. Improvement Opportunities for Code0 (CodeZero)</h2>
+  <p>Ranked from highest priority (<span class="badge p0">P0</span>) to lower priority (<span class="badge p2">P2</span>). Because hands-on Code0 exploration was not completed, all statements about current Code0 features (including <em>Functions</em> view and <em>Planned mode</em> mentioned in <code>PIPELINE.md</code>) are <strong>unverified assumptions</strong>.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:4%">#</th>
+        <th style="width:26%">Opportunity &amp; Problem</th>
+        <th style="width:9%">Priority</th>
+        <th style="width:9%">Impact</th>
+        <th style="width:10%">Feasibility</th>
+        <th style="width:23%">May Code0 already have this? (unverified)</th>
+        <th style="width:19%">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>Evidence-linked answers</strong><br>Without exact file/line links, users must search by hand to verify claims.</td>
+        <td><span class="badge p0">P0</span></td><td>High</td><td>High</td>
+        <td>Possibly partial <em>(assumption: chat may cite files)</em></td>
+        <td>Not completed in Code0</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Confidence labels &amp; limits</strong><br>Guesses shown as facts mislead devs when dynamic calls can be missed.</td>
+        <td><span class="badge p0">P0</span></td><td>High</td><td>High</td>
+        <td>Unknown <em>(assumption)</em></td>
+        <td>Not completed in Code0</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Branch Impact Preview panel</strong><br>Devs need fast pre-push checks without writing a prompt or paying AI cost.</td>
+        <td><span class="badge p0">P0</span></td><td>High</td><td>Medium</td>
+        <td>Unlikely in local/no-AI form <em>(assumption)</em></td>
+        <td>Prototype built (<code>impact.py</code> + <code>webapp/</code>)</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>Related test discovery (call + URL)</strong><br>API tests often hit URLs rather than calling route handlers directly.</td>
+        <td><span class="badge p1">P1</span></td><td>High</td><td>Medium</td>
+        <td>Possibly partial via chat/search <em>(assumption)</em></td>
+        <td>Prototype built (<code>impact.py</code>)</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>Better caller resolution</strong><br>Name matching creates false positives and misses aliases or helper wrappers.</td>
+        <td><span class="badge p1">P1</span></td><td>High</td><td>Medium</td>
+        <td>Possibly partial via <em>Functions</em> view <em>(unverified)</em></td>
+        <td>From prototype limits</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><strong>Guided Repo Onboarding</strong><br>New devs spend time asking ad-hoc questions to find entry points, models, tests.</td>
+        <td><span class="badge p1">P1</span></td><td>High</td><td>Medium</td>
+        <td>Possibly partial via chat &amp; <em>Functions</em> view <em>(assumption)</em></td>
+        <td>Not completed in Code0</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><strong>Plan-mode completeness checklist</strong><br>Easy to miss migrations, schemas, UI forms, or tests when planning a field.</td>
+        <td><span class="badge p1">P1</span></td><td>Medium</td><td>High</td>
+        <td><em>Planned mode</em> exists; checklist unverified</td>
+        <td>Not completed in Code0</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><strong>Multi-hop (transitive) impact</strong><br>Direct-only callers hide indirect breakage through helpers like <code>utils/user.py</code>.</td>
+        <td><span class="badge p1">P1</span></td><td>Medium</td><td>Medium</td>
+        <td>Possibly partial via <em>Functions</em> view <em>(unverified)</em></td>
+        <td>From prototype limits</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><strong>Local-only / offline analysis mode</strong><br>Privacy-sensitive teams may disallow sending code to external AI APIs.</td>
+        <td><span class="badge p2">P2</span></td><td>Medium</td><td>High</td>
+        <td>Unknown <em>(assumption)</em></td>
+        <td>Design choice in prototype</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><strong>Cross-language API tracing</strong><br>Full-stack flows cross Python endpoints and TypeScript clients.</td>
+        <td><span class="badge p2">P2</span></td><td>High</td><td>Low</td>
+        <td>Possibly partial via <em>Functions</em> view <em>(unverified)</em></td>
+        <td>Target repo uses Python + TS</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><strong>Exportable MD / HTML reports</strong><br>Chat text is hard to share cleanly inside PR descriptions or offline reviews.</td>
+        <td><span class="badge p2">P2</span></td><td>Low–Med</td><td>High</td>
+        <td>Unknown <em>(assumption)</em></td>
+        <td>Prototype built (<code>impact.py</code>)</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td><strong>Saved verification checklist</strong><br>Checks disappear as chat history scrolls away.</td>
+        <td><span class="badge p2">P2</span></td><td>Medium</td><td>High</td>
+        <td>Unknown <em>(assumption)</em></td>
+        <td>Not completed in Code0</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 3. PROPOSALS -->
+<section class="major" id="proposals">
+  <h2>3. Three Feature Proposals</h2>
+  <p class="meta">Proposals for Code0 (CodeZero). Unverified details about current Code0 features are marked as assumptions.</p>
+
+  <div class="card">
+    <h3>Proposal 1: Branch Impact Preview</h3>
+    <p><strong>Overlap check (unverified):</strong> Code0's <em>Functions</em> view may already help trace calls interactively. Whether it offers a local, diff-based, pre-push impact report is unverified because hands-on Code0 exploration was not completed. Standalone prototypes (<code>impact.py</code> and <code>webapp/</code>) already exist; our test edit was only a comment inside <code>get_user_by_email</code>, yet the prototype flagged it as <code>modified</code>.</p>
+    <ul>
+      <li><strong>Problem:</strong> Developers need to see what their uncommitted work or branch may break before pushing, without repeating manual searches.</li>
+      <li><strong>Users:</strong> Developers preparing PRs, code reviewers, and privacy-sensitive / offline engineers.</li>
+      <li><strong>Solution:</strong> Local VS Code panel comparing against <code>HEAD</code> or a base branch via Git + AST (no code execution), showing changed functions, direct callers with confidence labels, API routes, related tests (not coverage), a limits note, and High/Medium/Low risk labels with reasons (built in <code>webapp/</code> backend).</li>
+      <li><strong>Workflow:</strong> Edit code &rarr; open Branch Impact Preview &rarr; scan diff + AST &rarr; review <code>likely</code> callers &amp; untested gaps &rarr; optionally request AI explanation after consent &rarr; export MD/HTML for the PR.</li>
+      <li><strong>Benefits:</strong> Faster self-review, honest uncertainty labels, zero AI token cost for the core check, shareable summaries.</li>
+      <li><strong>Technical considerations &amp; dependencies:</strong> Python only in prototype; name-based matching can give false positives/misses; direct callers only; Python 3.14 needed for newer syntax; requires Git on <code>PATH</code>, VS Code Webview API <em>(assumption)</em> with strict HTML escaping, and future LSP/tree-sitter support for other languages.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Proposal 2: Guided Repo Onboarding</h3>
+    <p><strong>Overlap check (unverified):</strong> Chat Q&amp;A and the <em>Functions</em> view may already handle parts of onboarding. Whether Code0 provides a repeatable 5-step static checklist with clickable file/line links and verification toggles is unverified (hands-on Code0 exploration was not completed).</p>
+    <ul>
+      <li><strong>Problem:</strong> Ad-hoc prompts produce inconsistent repo maps and can miss migrations, helpers, or test fixtures.</li>
+      <li><strong>Users:</strong> New team members, developers evaluating templates like <code>fastapi/full-stack-fastapi-template</code>, contractors/reviewers.</li>
+      <li><strong>Solution:</strong> A 5-stop side panel: (1) layout &amp; entry points, (2) models &amp; migrations, (3) one sample request path, (4) test layout &amp; helpers, (5) conventions &amp; quick links. Separates static file lookups from AI explanations <em>(assumption)</em>.</li>
+      <li><strong>Workflow:</strong> Open repo &rarr; click Start Guided Onboarding &rarr; local static scan &rarr; inspect and tick "Mark verified" per stop &rarr; export Markdown map.</li>
+      <li><strong>Benefits:</strong> Repeatable onboarding, faster first change, file-backed grounding, reusable team docs.</li>
+      <li><strong>Technical considerations &amp; dependencies:</strong> Read-only workspace scan (never execute repo code), framework detectors (FastAPI/Django/React), skip rules (<code>.git</code>, <code>node_modules</code>, <code>.venv</code>), VS Code tree/webview panel <em>(assumption)</em>, show "Not detected" instead of guessing.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Proposal 3: Evidence-Linked Answers</h3>
+    <p><strong>Overlap check (unverified):</strong> Code0 may already include file names or links in chat or <em>Functions</em> <em>(assumption)</em>. Whether snippets are validated on disk, tagged by source (<code>AST</code> vs. <code>Text Search</code> vs. <code>AI</code>), and auto-downgraded when unverified is unverified (hands-on Code0 exploration was not completed).</p>
+    <ul>
+      <li><strong>Problem:</strong> Developers waste time double-checking AI claims that lack exact lines, snippets, or confidence markers.</li>
+      <li><strong>Users:</strong> Developers checking impact (e.g., callers of <code>get_user_by_email</code>), engineers finding tests, reviewers auditing AI plans.</li>
+      <li><strong>Solution:</strong> Attach clickable <code>file:line</code> badges, exact snippets quoted from disk, source tags (<code>AST</code>, <code>Text Search</code>, <code>Git Diff</code>, <code>AI Summary</code>), confidence badges, and a "what was not searched" note. Downgrade unverifiable claims to <code>unverified</code>.</li>
+      <li><strong>Workflow:</strong> Ask question &rarr; gather static/search evidence &rarr; validate cited lines against disk &rarr; render badges + "Verify with search" button &rarr; copy evidence list into PR notes.</li>
+      <li><strong>Benefits:</strong> Faster verification, fewer silent errors, clear visibility into how answers were produced, auditable notes.</li>
+      <li><strong>Technical considerations &amp; dependencies:</strong> Disk snippet validator, stale-file warning after edits, VS Code editor navigation API <em>(assumption)</em>, LSP reference provider where available, strict HTML escaping in webviews, grouped/capped display for large result sets.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. PRD -->
+<section class="major" id="prd">
+  <h2>4. PRD: Branch Impact Preview <span class="badge">Prototype</span></h2>
+  <div class="callout info">
+    <strong>Prototype status:</strong> Branch Impact Preview is a <strong>prototype</strong>, not production software. Both the CLI (<code>impact.py</code>, 7/7 tests passing) and companion web app (<code>webapp/</code>, FastAPI + React/Vite, 10/10 backend tests passing with mocked LLM, Vite build passing) are built. Live LLM calls and visual browser layout have not been verified. During our test run on <code>fastapi/full-stack-fastapi-template</code>, the edit was <strong>only a comment</strong> (<code># preview impact</code> inside <code>get_user_by_email</code>), yet the prototype marked the function as <code>modified</code>. All metrics marked <em>(target)</em> are proposed targets, not measured results.
+  </div>
+
+  <h3>4.1 Problem &amp; 4.2 Objectives</h3>
+  <p><strong>Problem:</strong> Before pushing, developers need to quickly see which functions changed, which callers and API routes might be affected, and which tests look related &mdash; without trusting unlabelled guesses.</p>
+  <ul>
+    <li>Provide a fast, local-only pre-push preview of changed Python functions, direct callers, routes, and related tests.</li>
+    <li>Keep results honest using confidence labels (<code>likely</code> vs. <code>name match only</code>), parse warnings, and a limits footer.</li>
+    <li>Support CLI/browser use today (prototype) and VS Code integration later (Code0 proposal).</li>
+    <li><strong>Non-goals (v1):</strong> Executing repo code, replacing true coverage tools, full multi-language semantic analysis.</li>
+  </ul>
+
+  <h3>4.3 Personas &amp; 4.4 User Stories</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Personas</h4>
+      <ul>
+        <li><strong>Priya (Backend / Full-Stack Dev):</strong> Wants a 5-second sanity check before pushing a FastAPI branch.</li>
+        <li><strong>Arjun (Reviewer / Tech Lead):</strong> Wants a clean, attached HTML/MD summary of touched functions and gaps.</li>
+        <li><strong>Maya (Privacy / Offline Engineer):</strong> Needs local-only static checks with zero AI API calls or network access.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>User Stories</h4>
+      <ul>
+        <li>Compare uncommitted changes or a branch against <code>main</code> in one step.</li>
+        <li>See confidence labels on every possible caller so I check <code>likely</code> matches first.</li>
+        <li>See API route tests matched by URL (e.g., <code>client.post(...)</code>).</li>
+        <li>Share one escaped, self-contained HTML report with no external links.</li>
+        <li>See High / Medium / Low risk with a plain-English reason <em>(built in <code>webapp/</code> backend; planned for CLI)</em>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>4.5 Functional &amp; 4.6 Non-Functional Requirements</h3>
+  <table>
+    <thead><tr><th style="width:10%">ID</th><th style="width:66%">Requirement</th><th style="width:24%">Status</th></tr></thead>
+    <tbody>
+      <tr><td>FR-1</td><td>Compare working tree to <code>HEAD</code> or <code>--base &lt;branch&gt;</code> via <code>git merge-base</code>.</td><td>Built (prototype)</td></tr>
+      <tr><td>FR-2</td><td>Detect added, modified, and removed Python functions/methods (including untracked files) without running code.</td><td>Built (prototype)</td></tr>
+      <tr><td>FR-3</td><td>List direct callers across the repo with <code>likely</code> or <code>name match only</code> labels.</td><td>Built (prototype)</td></tr>
+      <tr><td>FR-4</td><td>Detect FastAPI-style <code>APIRouter</code> routes and prefixes (<code>get/post/put/patch/delete</code>).</td><td>Built (prototype)</td></tr>
+      <tr><td>FR-5</td><td>Match related tests by direct call or URL pattern (clearly noted as not coverage).</td><td>Built (prototype)</td></tr>
+      <tr><td>FR-6</td><td>Output Markdown to stdout or <code>--output PATH</code>.</td><td>Built (prototype)</td></tr>
+      <tr><td>FR-7</td><td>Output one self-contained HTML report via <code>--html PATH</code> with summary counts, per-function sections, inline CSS, escaped text, and no external links.</td><td>Built (prototype)</td></tr>
+      <tr><td>FR-8</td><td>Show parse warnings and a limits footer in every report.</td><td>Built (prototype)</td></tr>
+      <tr><td>FR-9</td><td>Add High / Medium / Low risk labels with plain-English reasons.</td><td>Built in <code>webapp/</code>; CLI pending</td></tr>
+      <tr><td>FR-10</td><td>Expose local JSON REST API (<code>127.0.0.1</code>) and optional consent-gated LLM explain.</td><td>Built in <code>webapp/</code> (live LLM unverified)</td></tr>
+      <tr><td>FR-11</td><td>Clickable <code>file:line</code> links in a Code0 VS Code panel <em>(assumption)</em>.</td><td>Proposed (not built)</td></tr>
+      <tr><td>FR-12</td><td>Ignore comment-only / whitespace-only edits inside a function.</td><td>Future (not built)</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Non-functional:</strong> Local-only core (never execute repo code); XSS-safe escaping (<code>html.escape(..., quote=True)</code>); API key kept strictly in <code>webapp/.env</code> and never exposed to client or submission; Python 3.10+ (3.14 for newer syntax); graceful warning on syntax errors; <em>target</em> &lt; 3s scan for 200&ndash;500 Python files (not yet benchmarked); always show confidence labels and limits note.</li>
+  </ul>
+
+  <h3>4.7 User Journey</h3>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 820 118" width="820" height="118" role="img" aria-label="User journey diagram">
+      <defs>
+        <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+        </marker>
+      </defs>
+      <rect x="8" y="20" width="116" height="68" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="66" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">1. Trigger</text>
+      <text x="66" y="63" text-anchor="middle" font-size="10" fill="#57606a">Edit Python fn</text>
+      <text x="66" y="76" text-anchor="middle" font-size="10" fill="#57606a">before pushing</text>
+      <line x1="124" y1="54" x2="144" y2="54" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+      <rect x="146" y="20" width="116" height="68" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="204" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">2. Run</text>
+      <text x="204" y="63" text-anchor="middle" font-size="10" fill="#57606a">CLI / web app or</text>
+      <text x="204" y="76" text-anchor="middle" font-size="10" fill="#57606a">Code0 button*</text>
+      <line x1="262" y1="54" x2="282" y2="54" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+      <rect x="284" y="20" width="116" height="68" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+      <text x="342" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#0969da">3. Scan</text>
+      <text x="342" y="63" text-anchor="middle" font-size="10" fill="#1f2328">Git diff + AST</text>
+      <text x="342" y="76" text-anchor="middle" font-size="10" fill="#1f2328">local, no exec</text>
+      <line x1="400" y1="54" x2="420" y2="54" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+      <rect x="422" y="20" width="116" height="68" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="480" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">4. Review</text>
+      <text x="480" y="63" text-anchor="middle" font-size="10" fill="#57606a">Counts, callers,</text>
+      <text x="480" y="76" text-anchor="middle" font-size="10" fill="#57606a">confidence tags</text>
+      <line x1="538" y1="54" x2="558" y2="54" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+      <rect x="560" y="20" width="116" height="68" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="618" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">5. Verify</text>
+      <text x="618" y="63" text-anchor="middle" font-size="10" fill="#57606a">Open files, run</text>
+      <text x="618" y="76" text-anchor="middle" font-size="10" fill="#57606a">related tests</text>
+      <line x1="676" y1="54" x2="696" y2="54" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+      <rect x="698" y="20" width="114" height="68" rx="8" fill="#dafbe1" stroke="#4ac26b"/>
+      <text x="755" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#116329">6. Share</text>
+      <text x="755" y="63" text-anchor="middle" font-size="10" fill="#1f2328">Attach MD/HTML</text>
+      <text x="755" y="76" text-anchor="middle" font-size="10" fill="#1f2328">to PR (optional)</text>
+      <text x="410" y="106" text-anchor="middle" font-size="9.5" fill="#57606a">*Code0 button is proposed; CLI and web app prototypes are built today.</text>
+    </svg>
+    <p class="caption">Figure 1: Developer user journey for Branch Impact Preview.</p>
+  </div>
+
+  <h3>4.8 Workflow Diagram</h3>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 820 190" width="820" height="190" role="img" aria-label="System workflow diagram">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+        </marker>
+      </defs>
+      <rect x="14" y="24" width="128" height="48" rx="6" fill="#f6f8fa" stroke="#57606a"/>
+      <text x="78" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">Git diff</text>
+      <text x="78" y="61" text-anchor="middle" font-size="9.5" fill="#57606a">HEAD or --base</text>
+
+      <rect x="14" y="108" width="128" height="48" rx="6" fill="#f6f8fa" stroke="#57606a"/>
+      <text x="78" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">Repo Python files</text>
+      <text x="78" y="145" text-anchor="middle" font-size="9.5" fill="#57606a">skips .venv / .git</text>
+
+      <rect x="174" y="24" width="128" height="48" rx="6" fill="#dafbe1" stroke="#4ac26b"/>
+      <text x="238" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#116329">Change detector</text>
+      <text x="238" y="61" text-anchor="middle" font-size="9.5" fill="#116329">Built (prototype)</text>
+
+      <rect x="174" y="108" width="128" height="48" rx="6" fill="#dafbe1" stroke="#4ac26b"/>
+      <text x="238" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#116329">AST parser</text>
+      <text x="238" y="145" text-anchor="middle" font-size="9.5" fill="#116329">Built (no exec)</text>
+
+      <rect x="336" y="64" width="142" height="54" rx="6" fill="#dafbe1" stroke="#4ac26b"/>
+      <text x="407" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#116329">Impact analyser</text>
+      <text x="407" y="102" text-anchor="middle" font-size="9.5" fill="#116329">Callers, routes, tests</text>
+
+      <rect x="512" y="64" width="124" height="54" rx="6" fill="#dafbe1" stroke="#4ac26b"/>
+      <text x="574" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#116329">Risk rules</text>
+      <text x="574" y="102" text-anchor="middle" font-size="9.5" fill="#116329">Built in webapp/</text>
+
+      <rect x="668" y="24" width="138" height="52" rx="6" fill="#dafbe1" stroke="#4ac26b"/>
+      <text x="737" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#116329">CLI &amp; Web App</text>
+      <text x="737" y="62" text-anchor="middle" font-size="9.5" fill="#116329">MD / HTML / React</text>
+
+      <rect x="668" y="106" width="138" height="52" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-dasharray="5,3"/>
+      <text x="737" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#0969da">Code0 View</text>
+      <text x="737" y="144" text-anchor="middle" font-size="9.5" fill="#0969da">Proposed only</text>
+
+      <line x1="142" y1="48" x2="172" y2="48" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="142" y1="132" x2="172" y2="132" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="302" y1="48" x2="334" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="302" y1="132" x2="334" y2="98" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="478" y1="91" x2="510" y2="91" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="636" y1="80" x2="666" y2="52" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <line x1="636" y1="102" x2="666" y2="130" stroke="#0969da" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr2)"/>
+
+      <text x="410" y="180" text-anchor="middle" font-size="9.5" fill="#57606a">Solid green = built in prototype &nbsp;|&nbsp; Dashed blue = proposed Code0 VS Code integration</text>
+    </svg>
+    <p class="caption">Figure 2: Branch Impact Preview workflow (prototype vs. proposed).</p>
+  </div>
+
+  <h3>4.9 Wireframes</h3>
+  <div class="grid-2">
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 275" width="420" height="275" role="img" aria-label="Wireframe of self-contained HTML report">
+        <rect x="4" y="4" width="412" height="267" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+        <rect x="4" y="4" width="412" height="28" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+        <circle cx="20" cy="18" r="4" fill="#ff8182"/>
+        <circle cx="34" cy="18" r="4" fill="#d4a72c"/>
+        <circle cx="48" cy="18" r="4" fill="#4ac26b"/>
+        <text x="64" y="22" font-size="10" fill="#57606a">report.html (self-contained, offline)</text>
+        <text x="20" y="54" font-size="14" font-weight="700" fill="#1f2328">Branch Impact Preview</text>
+        <rect x="20" y="64" width="380" height="28" rx="5" fill="#f6f8fa" stroke="#d0d7de"/>
+        <text x="30" y="82" font-size="10" fill="#1f2328" font-weight="600">Changed: 1</text>
+        <text x="115" y="82" font-size="10" fill="#57606a">Added: 0</text>
+        <text x="185" y="82" font-size="10" fill="#1f2328">Modified: 1</text>
+        <text x="270" y="82" font-size="10" fill="#57606a">Removed: 0</text>
+        <rect x="20" y="102" width="380" height="126" rx="6" fill="#fff" stroke="#d0d7de"/>
+        <text x="32" y="122" font-size="11" font-weight="700" fill="#1f2328">get_user_by_email (modified)</text>
+        <text x="32" y="136" font-size="9.5" fill="#57606a">in backend/app/crud.py  [comment-only test edit]</text>
+        <text x="32" y="154" font-size="9.5" font-weight="600" fill="#1f2328">Possible callers (8):</text>
+        <text x="42" y="169" font-size="9" fill="#1f2328">- login.py:58 in recover_password (likely)</text>
+        <text x="42" y="182" font-size="9" fill="#1f2328">- users.py:61 in create_user (likely)</text>
+        <text x="42" y="195" font-size="9" fill="#57606a">- ... (+6 more likely callers)</text>
+        <text x="32" y="213" font-size="9.5" font-weight="600" fill="#1f2328">Related tests (5):</text>
+        <text x="122" y="213" font-size="9" fill="#57606a">test_users.py:55, ... , utils/user.py:39</text>
+        <line x1="20" y1="242" x2="400" y2="242" stroke="#d0d7de"/>
+        <text x="20" y="257" font-size="8.8" fill="#57606a" font-style="italic">Matched by name and URL. Dynamic calls can be missed; check first.</text>
+      </svg>
+      <p class="caption">Wireframe A: Self-contained HTML report (built, CLI prototype).</p>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 360 275" width="360" height="275" role="img" aria-label="Wireframe of proposed Code0 VS Code side panel">
+        <rect x="4" y="4" width="352" height="267" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <rect x="4" y="4" width="352" height="30" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+        <text x="16" y="23" font-size="10.5" font-weight="700" fill="#0969da">CODE0: BRANCH IMPACT</text>
+        <rect x="262" y="10" width="84" height="18" rx="4" fill="#fff" stroke="#54aeff"/>
+        <text x="304" y="22" text-anchor="middle" font-size="9" fill="#1f2328">Base: HEAD &#9662;</text>
+        <rect x="16" y="44" width="70" height="20" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+        <text x="51" y="57" text-anchor="middle" font-size="9" fill="#1f2328">Refresh</text>
+        <rect x="92" y="44" width="78" height="20" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+        <text x="131" y="57" text-anchor="middle" font-size="9" fill="#1f2328">Export MD</text>
+        <rect x="176" y="44" width="84" height="20" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+        <text x="218" y="57" text-anchor="middle" font-size="9" fill="#1f2328">Export HTML</text>
+        <rect x="16" y="74" width="328" height="22" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+        <text x="24" y="88" font-size="9.5" fill="#1f2328">1 changed function &middot; 0 warnings</text>
+        <rect x="16" y="106" width="328" height="132" rx="6" fill="#fff" stroke="#d0d7de"/>
+        <text x="26" y="124" font-size="10.5" font-weight="700" fill="#1f2328">&#9662; get_user_by_email (modified)</text>
+        <rect x="26" y="131" width="128" height="16" rx="8" fill="#fff8c5" stroke="#d4a72c"/>
+        <text x="90" y="142" text-anchor="middle" font-size="8.5" font-weight="600" fill="#7d4e00">Risk: Medium (webapp/)</text>
+        <text x="26" y="162" font-size="9.5" font-weight="600" fill="#1f2328">Callers (8) &mdash; click to open</text>
+        <text x="34" y="176" font-size="9" fill="#0969da">&rsaquo; login.py:58 &nbsp; likely</text>
+        <text x="34" y="189" font-size="9" fill="#0969da">&rsaquo; users.py:61 &nbsp; likely</text>
+        <text x="34" y="202" font-size="9" fill="#0969da">&rsaquo; crud.py:46 &nbsp;&nbsp; likely</text>
+        <text x="26" y="218" font-size="9.5" font-weight="600" fill="#1f2328">Related tests (5)</text>
+        <text x="34" y="231" font-size="9" fill="#0969da">&rsaquo; test_users.py:55 &nbsp;|&nbsp; utils/user.py:39 (helper)</text>
+        <text x="16" y="257" font-size="8.8" fill="#57606a" font-style="italic">Limits: local name/URL matching. Not test coverage.</text>
+      </svg>
+      <p class="caption">Wireframe B: Proposed Code0 VS Code side panel (not built).</p>
+    </div>
+  </div>
+
+  <h3>4.10 Milestones &amp; Future Roadmap</h3>
+  <ul>
+    <li><strong>M0 &mdash; Core CLI (Built, prototype):</strong> Git diff detector, AST caller/route/test matcher, Markdown output, unit tests.</li>
+    <li><strong>M1 &mdash; HTML Report (Built, prototype):</strong> <code>--html PATH</code> self-contained report, summary counts, HTML escaping, tests.</li>
+    <li><strong>M2 &mdash; Web App &amp; Risk Rules (Built, prototype):</strong> FastAPI + React/Vite dark-theme dashboard in <code>webapp/</code>, High/Medium/Low risk rules + reasons, mocked LLM explain with consent.</li>
+    <li><strong>M3 &mdash; Accuracy Review Fixes (Planned &mdash; not built):</strong> Comment-only edits, helper vs. test distinction, import/alias resolution.</li>
+    <li><strong>M4 &mdash; Code0 Extension Panel (Proposal &mdash; not built):</strong> VS Code UI with clickable <code>file:line</code> jumps and graph view integration.</li>
+  </ul>
+  <div class="card">
+    <h4>Future Features <span class="badge p1">Not built</span></h4>
+    <ul>
+      <li><strong>Ignore comment-only changes <em>(not built)</em>:</strong> Compare normalized ASTs so comment-only edits (like <code># preview impact</code> inside <code>get_user_by_email</code>) do not flag a function as <code>modified</code>.</li>
+      <li><strong>Show indirect callers <em>(not built)</em>:</strong> Trace multi-hop caller chains (e.g., <code>crud.create_item</code> &rarr; <code>tests/utils/item.py:create_random_item</code> &rarr; 7 test functions in <code>test_items.py</code>) with depth limits and cycle protection.</li>
+      <li><strong>Suggest which tests to run <em>(not built)</em>:</strong> Output ranked, runnable <code>pytest</code> targets distinguishing real test functions from helper modules inside <code>tests/</code>, while still noting this is not coverage.</li>
+      <li><strong>Explain why each item is risky <em>(not built in CLI; prototype built in <code>webapp/</code>)</em>:</strong> Display <code>High</code> / <code>Medium</code> / <code>Low</code> with plain-English reasons matching Stage 2 rules.</li>
+      <li><strong>Show the impact inside the Code0 graph <em>(not built)</em>:</strong> Highlight changed functions, callers, API routes, and related tests directly inside Code0's graph view <em>(assumption: verify Code0 exposes an extensible graph view)</em>.</li>
+    </ul>
+  </div>
+
+  <h3>4.11 Success Metrics <em>(all numbers are targets, not measured results)</em></h3>
+  <ul>
+    <li><strong>Pre-push adoption <em>(target)</em>:</strong> Run on &ge; 50% of feature branches in a pilot team.</li>
+    <li><strong>Time saved <em>(target)</em>:</strong> Reduce manual caller/test lookup to &lt; 30 seconds per branch change.</li>
+    <li><strong>Precision on <code>likely</code> callers <em>(target)</em>:</strong> &ge; 85% genuine references on sampled checks.</li>
+    <li><strong>Safety &amp; reliability <em>(target)</em>:</strong> 0 crashes on syntax errors; 100% of dynamic strings HTML-escaped.</li>
+    <li><strong>User trust <em>(target)</em>:</strong> Devs confirm confidence labels prevent false assumptions <em>(not yet measured &mdash; user testing has not been run)</em>.</li>
+  </ul>
+
+  <h3>4.12 Acceptance Criteria</h3>
+  <ul>
+    <li><strong>Prototype CLI (current):</strong> <code>python -m unittest -v</code> passes all tests (7/7 passing); <code>--html PATH</code> writes one offline HTML file with no external links, summary counts, per-function sections, confidence labels, warnings when present, limits footer, and full HTML escaping; existing Markdown behaviour is unchanged.</li>
+    <li><strong>Prototype Web App (current):</strong> <code>tests/test_api.py</code> passes (10/10 passing, mocked LLM); <code>tsc &amp;&amp; vite build</code> succeeds; live HTTP checks pass on <code>127.0.0.1</code>; live LLM and visual browser layout remain to be verified manually.</li>
+    <li><strong>Code0 integration (proposed):</strong> Clicking any caller or test jumps to <code>file:line</code> in VS Code, and static matches are clearly separated from AI summaries.</li>
+  </ul>
+</section>
+
+<!-- 5. USAGE REFLECTION -->
+<section class="major" id="reflection">
+  <h2>5. Code0 (CodeZero) Usage Reflection</h2>
+  <div class="callout">
+    <strong>Honest status:</strong> I <strong>did not complete</strong> hands-on exploration of the Code0 (CodeZero) VS Code extension before preparing this submission. No Code0 answers, observations, or screenshots are included or fabricated below.
+  </div>
+
+  <p><strong>Repository:</strong> <a href="https://github.com/fastapi/full-stack-fastapi-template">https://github.com/fastapi/full-stack-fastapi-template</a></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%">#</th>
+        <th style="width:24%">Task</th>
+        <th style="width:32%">Goal</th>
+        <th style="width:20%">Code0 Status</th>
+        <th style="width:18%">Screenshot</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>(a)</td>
+        <td>Project structure</td>
+        <td>Explain repo layout and where the backend starts</td>
+        <td>Not completed</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td>(b)</td>
+        <td>Callers of <code>get_user_by_email</code></td>
+        <td>Find callers before editing the function</td>
+        <td>Not completed</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td>(c)</td>
+        <td>Tests using <code>crud.create_item</code></td>
+        <td>Find direct and indirect tests using <code>crud.create_item</code></td>
+        <td>Not completed</td>
+        <td>None</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <h3>What <em>Was</em> Verified Locally (Outside Code0)</h3>
+    <ul>
+      <li><strong>Project structure (independent repo inspection, not Code0):</strong> Verified top-level folders including <code>backend/</code> (<code>app/main.py</code>, <code>models.py</code>, <code>crud.py</code>, <code>api/</code>, <code>tests/</code>), <code>frontend/</code> (React/TypeScript/Vite + Playwright), <code>packages/react-email/</code>, <code>scripts/</code>, and <code>.github/workflows/</code>.</li>
+      <li><strong><code>get_user_by_email</code> (prototype + direct repo search):</strong> Adding only a comment (<code># preview impact</code>) at <code>backend/app/crud.py:37</code> marked the function as <code>modified</code> and found <strong>8 likely non-test callers</strong> (<code>crud.py:46</code>, <code>login.py:58/85/109</code>, <code>users.py:61/90/151/204</code>) plus <strong>5 test/utility matches</strong> (<code>test_users.py:55/74/112/496</code>, helper <code>tests/utils/user.py:39</code>), rated <strong>Medium</strong> risk in <code>webapp/</code>. Zero matches in <code>frontend/src/</code>.</li>
+      <li><strong><code>crud.create_item</code> (independent repo inspection, not Code0):</strong> Distinct from route handler <code>backend/app/api/routes/items.py:62</code>. In <code>backend/tests/</code>, only helper <code>backend/tests/utils/item.py:16</code> (<code>create_random_item</code>) calls it directly; <strong>7 test functions</strong> in <code>test_items.py</code> invoke that helper (8 calls: lines <code>30, 58, 71, 72, 85, 117, 132, 157</code>).</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="doc">
+  Submitted by <strong>Shreyash Anand Mutha</strong> &middot; Offline self-contained HTML (no external stylesheets, scripts, fonts, or images loaded) &middot; No API keys or <code>.env</code> files included &middot; Branch Impact Preview is a prototype, not production software.
+</footer>
+
+</div>
+</body>
+</html>

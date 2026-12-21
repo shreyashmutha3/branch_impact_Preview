@@ -1,0 +1,67 @@
+{
+  "label": "baseline",
+  "repo": "C:\\full-stack-fastapi-template",
+  "python": "3.14.11",
+  "analyse": {
+    "runs": 5,
+    "py_files_parsed": 43,
+    "changed_functions": 1,
+    "warnings": 0,
+    "total_ms": {
+      "all": [
+        388.66,
+        384.77,
+        326.68,
+        308.85,
+        322.03
+      ],
+      "cold": 388.66,
+      "median": 326.68,
+      "mean": 346.2,
+      "min": 308.85,
+      "max": 388.66
+    },
+    "breakdown_median_ms": {
+      "resolve_repo": 46.82,
+      "find_changes": 223.14,
+      "load_repo": 28.46,
+      "find_callers": 29.17,
+      "routes_and_tests": 0.24
+    }
+  },
+  "api": {
+    "runs": 5,
+    "health_ms": {
+      "all": [
+        65.1,
+        3.71,
+        4.69,
+        5.41,
+        3.29
+      ],
+      "median": 4.69
+    },
+    "impact_ms": {
+      "all": [
+        385.23,
+        587.79,
+        503.95,
+        518.45,
+        470.25
+      ],
+      "cold": 385.23,
+      "warm_median": 511.2,
+      "median": 503.95,
+      "mean": 493.13,
+      "min": 385.23,
+      "max": 587.79
+    },
+    "status_codes": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  }
+}
